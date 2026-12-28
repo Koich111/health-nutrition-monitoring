@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моніторинг здоров'я, харчування та раціону</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <h1 class="logo">Моніторинг Здоров'я</h1>
+      <nav class="nav" aria-label="Головне меню">
+        <button class="nav-btn active" data-tab="diary" type="button">Щоденник</button>
+        <button class="nav-btn" data-tab="catalog" type="button">Каталог</button>
+        <button class="nav-btn" data-tab="health" type="button">Здоров'я</button>
+        <button class="nav-btn" data-tab="advice" type="button">Поради</button>
+        <button class="nav-btn" data-tab="profile" type="button">Профіль</button>
+        <button class="nav-btn" data-tab="admin" type="button">Адмін-панель</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section id="diary" class="tab-section active">
+      <div class="section-head">
+        <h2>Щоденник харчування</h2>
+        <div class="date-box">
+          <label for="diaryDate">Дата:</label>
+          <input type="date" id="diaryDate" value="2026-12-24">
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Підсумок за день</h3>
+        <div class="kpi-row">
+          <div class="kpi-item">
+            <span class="kpi-label">Калорії</span>
+            <strong class="kpi-value" id="sumKcal">0 / 1950 ккал</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Білки</span>
+            <strong class="kpi-value" id="sumProtein">0 / 146 г</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Жири</span>
+            <strong class="kpi-value" id="sumFat">0 / 65 г</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Вуглеводи</span>
+            <strong class="kpi-value" id="sumCarbs">0 / 195 г</strong>
+          </div>
+        </div>
+        <div class="progress-wrap" aria-label="Прогрес добової норми калорій">
+          <div class="progress-bar" id="kcalProgress"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Додати прийом їжі</h3>
+        <form id="mealForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="mealType">Тип прийому їжі</label>
+            <select id="mealType" required>
+              <option value="сніданок">Сніданок</option>
+              <option value="обід">Обід</option>
+              <option value="вечеря">Вечеря</option>
+              <option value="перекус">Перекус</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mealDish">Страва</label>
+            <select id="mealDish" required></select>
+          </div>
+          <div class="field">
+            <label for="mealWeight">Вага порції (г)</label>
+            <input type="number" id="mealWeight" min="1" max="5000" step="1" placeholder="Напр. 250" required>
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-primary">Додати</button>
+          </div>
+        </form>
+        <p class="form-error" id="mealError" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h3>Записи за обрану дату</h3>
+        <div id="mealList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="tab-section">
+      <h2>Каталог страв</h2>
+      <div class="card">
+        <div class="filter-row">
+          <div class="field">
+            <label for="catalogSearch">Пошук за назвою</label>
+            <input type="text" id="catalogSearch" placeholder="Пошук страви за назвою...">
+          </div>
+          <div class="field">
+            <label for="catalogType">Тип страви</label>
+            <select id="catalogType">
+              <option value="all">Усі типи страв</option>
+              <option value="Сніданок">Сніданок</option>
+              <option value="Перша страва">Перша страва</option>
+              <option value="Основна страва">Основна страва</option>
+              <option value="Салат">Салат</option>
+              <option value="Перекус">Перекус</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="catalogGrid" class="cards-grid"></div>
+    </section>
+
+    <section id="health" class="tab-section">
+      <h2>Показники здоров'я</h2>
+      <div class="card">
+        <h3>Додати вимірювання</h3>
+        <form id="healthForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="healthIndicator">Показник</label>
+            <select id="healthIndicator" required>
+              <option value="Вага (кг)">Вага (кг)</option>
+              <option value="Пульс (уд/хв)">Пульс (уд/хв)</option>
+              <option value="Тиск (мм рт.ст.)">Тиск (мм рт.ст.)</option>
+              <option value="Цукор у крові (ммоль/л)">Цукор у крові (ммоль/л)</option>
+              <option value="Випита вода (л)">Випита вода (л)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="healthDate">Дата</label>
+            <input type="date" id="healthDate" value="2026-12-24" required>
+          </div>
+          <div class="field">
+            <label for="healthValue">Значення</label>
+            <input type="number" id="healthValue" step="0.1" min="0.1" placeholder="Напр. 62.5" required>
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+          </div>
+        </form>
+        <p class="form-error" id="healthError" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h3>Історія вимірювань</h3>
+        <div id="healthList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section id="advice" class="tab-section">
+      <h2>Рекомендації дієтолога</h2>
+      <div id="adviceList" class="item-list"></div>
+    </section>
+
+    <section id="profile" class="tab-section">
+      <h2>Профіль та розрахунок норми</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3>Особисті дані користувача</h3>
+          <form id="profileForm" class="stack-form" novalidate>
+            <div class="field">
+              <label for="profGender">Стать</label>
+              <select id="profGender">
+                <option value="female" selected>Жіноча</option>
+                <option value="male">Чоловіча</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profAge">Вік (років)</label>
+              <input type="number" id="profAge" min="14" max="100" value="21" required>
+            </div>
+            <div class="field">
+              <label for="profHeight">Зріст (см)</label>
+              <input type="number" id="profHeight" min="120" max="230" value="175" required>
+            </div>
+            <div class="field">
+              <label for="profWeight">Поточна вага (кг)</label>
+              <input type="number" id="profWeight" min="30" max="300" step="0.1" value="65" required>
+            </div>
+            <div class="field">
+              <label for="profActivity">Рівень активності</label>
+              <select id="profActivity">
+                <option value="1.2">Мінімальна (1.2)</option>
+                <option value="1.375">Низька (1.375)</option>
+                <option value="1.55" selected>Середня (1.55)</option>
+                <option value="1.725">Висока (1.725)</option>
+                <option value="1.9">Дуже висока (1.9)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profGoal">Мета харчування</label>
+              <select id="profGoal">
+                <option value="loss" selected>Схуднення (-15%)</option>
+                <option value="maintain">Підтримка ваги (0%)</option>
+                <option value="gain">Набір маси (+15%)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Розрахувати норму</button>
+          </form>
+          <p class="form-error" id="profileError" aria-live="polite"></p>
+        </div>
+
+        <div class="card">
+          <h3>Розрахункові дані</h3>
+          <p class="result-line">Індекс маси тіла (ІМТ): <strong id="resBmi">21.2 (норма)</strong></p>
+          <p class="result-line">Добова норма калорій: <strong id="resKcal">1950 ккал</strong></p>
+          <ul class="macro-list">
+            <li>Білки (30%): <strong id="resProtein">146 г</strong></li>
+            <li>Жири (30%): <strong id="resFat">65 г</strong></li>
+            <li>Вуглеводи (40%): <strong id="resCarbs">195 г</strong></li>
+          </ul>
+          <p class="info-note">Після розрахунку нова норма автоматично оновлюється у розділі «Щоденник».</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="tab-section">
+      <h2>Керування довідником страв</h2>
+      <div class="card">
+        <h3>Додати нову страву</h3>
+        <form id="adminForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="dishName">Назва страви</label>
+            <input type="text" id="dishName" placeholder="Напр. Гречка з індичкою" required>
+          </div>
+          <div class="field">
+            <label for="dishType">Тип страви</label>
+            <select id="dishType" required>
+              <option value="Сніданок">Сніданок</option>
+              <option value="Перша страва">Перша страва</option>
+              <option value="Основна страва">Основна страва</option>
+              <option value="Салат">Салат</option>
+              <option value="Перекус">Перекус</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dishKcal">ккал / 100 г</label>
+            <input type="number" id="dishKcal" min="0" step="0.1" required>
+          </div>
+          <div class="field">
+            <label for="dishProtein">Білки / 100 г</label>
+            <input type="number" id="dishProtein" min="0" step="0.1" required>
+          </div>
+          <div class="field">
+            <label for="dishFat">Жири / 100 г</label>
+            <input type="number" id="dishFat" min="0" step="0.1" required>
+          </div>
+          <div class="field">
+            <label for="dishCarbs">Вуглеводи / 100 г</label>
+            <input type="number" id="dishCarbs" min="0" step="0.1" required>
+          </div>
+          <div class="field field-btn">
+            <button type="submit" class="btn btn-primary">Додати страву</button>
+          </div>
+        </form>
+        <p class="form-error" id="adminError" aria-live="polite"></p>
+      </div>
+
+      <div class="card">
+        <h3>Довідник страв</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Назва страви</th>
+                <th>Тип страви</th>
+                <th>КБЖВ на 100 г</th>
+                <th>Статус</th>
+                <th>Дії</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Інформаційна система моніторингу здоров'я, харчування та раціону &copy; 2026</p>
+    </div>
+  </footer>
+
+  <script src="javscr.js"></script>
+</body>
+</html>
